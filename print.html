@@ -180,6 +180,17 @@
             color: #555;
         }
 
+        .rules-card .text {
+            font-weight: 400;
+            text-align: left;
+        }
+
+        .rules-card .rules-title {
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 1mm;
+        }
+
         body.hide-cat .card .cat {
             display: none;
         }
@@ -252,7 +263,7 @@
 
             function render() {
                 const set = setEl.value;
-                const list = [{ link: true }].concat(
+                const list = [{ link: true }, { rules: true }].concat(
                     set === 'all' ? questions : questions.filter(q => q.category === set));
                 countEl.textContent = `${list.length} cards · ${Math.ceil(list.length / PER_SHEET)} pages`;
 
@@ -272,6 +283,14 @@
                                 '<img src="qr.svg" alt="QR code to https://cards.aike.be">' +
                                 '<div><p class="link-title">Play the digital version</p>' +
                                 '<p class="link-url">cards.aike.be</p></div>';
+                        } else if (q && q.rules) {
+                            card.classList.add('rules-card');
+                            card.innerHTML =
+                                '<div class="text"><p class="rules-title">How to play</p>' +
+                                '<p>Use these cards however you want. We play it like this: the owner of the deck ' +
+                                'asks the question on the first card to the person to their left. That person ' +
+                                'answers it, then the “audience” can answer too if they want. Then the ' +
+                                'person who answered asks the next question to the person to their left. Etc.</p></div>';
                         } else if (q) {
                             const text = document.createElement('p');
                             text.className = 'text';
