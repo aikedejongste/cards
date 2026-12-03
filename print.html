@@ -155,6 +155,31 @@
             letter-spacing: 0.3px;
         }
 
+        .card.link-card {
+            gap: 5mm;
+            text-align: left;
+        }
+
+        .link-card img {
+            width: 32mm;
+            height: 32mm;
+            flex-shrink: 0;
+        }
+
+        .link-card .link-title {
+            font-family: 'Kalam', cursive;
+            font-weight: 700;
+            font-size: 13pt;
+            line-height: 1.2;
+            margin-bottom: 2mm;
+        }
+
+        .link-card .link-url {
+            font-size: 9pt;
+            font-weight: 600;
+            color: #555;
+        }
+
         body.hide-cat .card .cat {
             display: none;
         }
@@ -227,7 +252,8 @@
 
             function render() {
                 const set = setEl.value;
-                const list = set === 'all' ? questions : questions.filter(q => q.category === set);
+                const list = [{ link: true }].concat(
+                    set === 'all' ? questions : questions.filter(q => q.category === set));
                 countEl.textContent = `${list.length} cards · ${Math.ceil(list.length / PER_SHEET)} pages`;
 
                 sheetsEl.innerHTML = '';
@@ -240,7 +266,13 @@
                         const q = list[i + j];
                         const card = document.createElement('div');
                         card.className = 'card';
-                        if (q) {
+                        if (q && q.link) {
+                            card.classList.add('link-card');
+                            card.innerHTML =
+                                '<img src="qr.svg" alt="QR code to https://cards.aike.be">' +
+                                '<div><p class="link-title">Play the digital version</p>' +
+                                '<p class="link-url">cards.aike.be</p></div>';
+                        } else if (q) {
                             const text = document.createElement('p');
                             text.className = 'text';
                             text.textContent = q.text;
