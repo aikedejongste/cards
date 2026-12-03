@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Cards – Print</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Kalam:wght@400;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /*
+         * A4 = 210 x 297 mm. Business card = 85 x 55 mm.
+         * 2 columns x 5 rows = 170 x 275 mm, leaving 20 mm left/right and 11 mm top/bottom.
+         * Cards touch each other, so each straight cut separates two rows/columns.
+         */
+        :root {
+            --card-w: 85mm;
+            --card-h: 55mm;
+            --cols: 2;
+            --rows: 5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #e5e5ea;
+            color: #1d1d1f;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .toolbar {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem 1rem;
+            background: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+        }
+
+        .toolbar label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .toolbar select,
+        .toolbar button {
+            font: inherit;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+
+        .toolbar button {
+            background: #007aff;
+            color: #fff;
+            border-color: #007aff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .toolbar .note {
+            color: #888;
+            font-size: 0.8rem;
+        }
+
+        .sheet {
+            width: 210mm;
+            height: 297mm;
+            margin: 10mm auto;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            break-after: page;
+            page-break-after: always;
+        }
+
+        .sheet:last-child {
+            break-after: auto;
+            page-break-after: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(var(--cols), var(--card-w));
+            grid-template-rows: repeat(var(--rows), var(--card-h));
+            /* Cut lines: outer border + each card's right/bottom border */
+            outline: 0.2mm solid #bbb;
+        }
+
+        .card {
+            position: relative;
+            width: var(--card-w);
+            height: var(--card-h);
+            padding: 6mm 7mm;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border-right: 0.2mm dashed #bbb;
+            border-bottom: 0.2mm dashed #bbb;
+            overflow: hidden;
+        }
+
+        .card:nth-child(2n) {
+            border-right: none;
+        }
+
+        .card:nth-last-child(-n+2) {
+            border-bottom: none;
+        }
+
+        .card.empty {
+            border-color: transparent;
+        }
+
+        .card .text {
+            font-family: 'Kalam', cursive;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #222;
+        }
+
+        .card .cat {
+            position: absolute;
+            bottom: 3mm;
+            right: 4mm;
+            font-size: 6pt;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        body.hide-cat .card .cat {
+            display: none;
+        }
+
+        @media print {
+            body {
+                background: #fff;
+            }
+
+            .toolbar {
+                display: none;
+            }
+
+            .sheet {
+                margin: 0;
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="toolbar">
+        <label>Set
+            <select id="set">
+                <option value="all">All</option>
+                <option value="starters">Starters</option>
+                <option value="normal">Normal</option>
+                <option value="deep">Deep</option>
+                <option value="personal">Personal</option>
+                <option value="spicy">Spicy</option>
+            </select>
+        </label>
+        <label><input type="checkbox" id="show-cat" checked> Show category</label>
+        <button id="print-btn">Print</button>
+        <span class="note" id="count"></span>
+        <span class="note">Print on A4 at 100% scale (no "fit to page"), margins none.</span>
+    </div>
+    <div id="sheets"></div>
+
+    <script>
+        (async () => {
+            const PER_SHEET = 10;
+            const MAX_FONT_PT = 16;
+            const MIN_FONT_PT = 7;
+
+            const sheetsEl = document.getElementById('sheets');
+            const setEl = document.getElementById('set');
+            const showCatEl = document.getElementById('show-cat');
+            const countEl = document.getElementById('count');
+
+            let questions = [];
+            try {
+                const res = await fetch('questions.b64');
+                if (!res.ok) throw new Error(res.status);
+                questions = JSON.parse(new TextDecoder().decode(
+                    Uint8Array.from(atob((await res.text()).trim()), c => c.charCodeAt(0))
+                ));
+            } catch (e) {
+                try {
+                    questions = await (await fetch('questions.json')).json();
+                } catch (e2) {
+                    sheetsEl.innerHTML = '<p style="text-align:center;margin:3rem 1rem;color:#c00">' +
+                        'Could not load questions. If you opened this file directly (file://), serve the folder instead, ' +
+                        'e.g. <code>python3 -m http.server</code>, and open <code>http://localhost:8000/print.html</code>.</p>';
+                    console.error(e2);
+                    return;
+                }
+            }
+
+            function render() {
+                const set = setEl.value;
+                const list = set === 'all' ? questions : questions.filter(q => q.category === set);
+                countEl.textContent = `${list.length} cards · ${Math.ceil(list.length / PER_SHEET)} pages`;
+
+                sheetsEl.innerHTML = '';
+                for (let i = 0; i < list.length; i += PER_SHEET) {
+                    const sheet = document.createElement('div');
+                    sheet.className = 'sheet';
+                    const grid = document.createElement('div');
+                    grid.className = 'grid';
+                    for (let j = 0; j < PER_SHEET; j++) {
+                        const q = list[i + j];
+                        const card = document.createElement('div');
+                        card.className = 'card';
+                        if (q) {
+                            const text = document.createElement('p');
+                            text.className = 'text';
+                            text.textContent = q.text;
+                            const cat = document.createElement('span');
+                            cat.className = 'cat';
+                            cat.textContent = q.category || '';
+                            card.append(text, cat);
+                        } else {
+                            card.classList.add('empty');
+                        }
+                        grid.appendChild(card);
+                    }
+                    sheet.appendChild(grid);
+                    sheetsEl.appendChild(sheet);
+                }
+                fitText();
+            }
+
+            // Shrink each question until it fits inside its card
+            function fitText() {
+                document.querySelectorAll('.card .text').forEach(el => {
+                    const card = el.parentElement;
+                    let size = MAX_FONT_PT;
+                    el.style.fontSize = size + 'pt';
+                    while (size > MIN_FONT_PT &&
+                        (card.scrollHeight > card.clientHeight || card.scrollWidth > card.clientWidth)) {
+                        size -= 0.5;
+                        el.style.fontSize = size + 'pt';
+                    }
+                });
+            }
+
+            setEl.addEventListener('change', render);
+            showCatEl.addEventListener('change', () => {
+                document.body.classList.toggle('hide-cat', !showCatEl.checked);
+            });
+            document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+            await document.fonts.ready;
+            render();
+        })();
+    </script>
+</body>
+
+</html>
