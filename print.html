@@ -145,18 +145,53 @@
             color: #222;
         }
 
+        /* Category colours (kept inside the card, away from the cut lines) */
+        .card { --c: #1d1d1f; --tint: #f0f0f5; padding: 9mm 10mm; }
+        .card.cat-starters { --c: #2e9e4f; --tint: #e6f5ea; }
+        .card.cat-normal { --c: #007aff; --tint: #e5f1ff; }
+        .card.cat-deep { --c: #5e5ce6; --tint: #ececfc; }
+        .card.cat-personal { --c: #e08600; --tint: #fdf1de; }
+        .card.cat-spicy { --c: #e0352b; --tint: #fde7e5; }
+
+        /* Inset rounded frame */
+        .card:not(.empty)::before {
+            content: '';
+            position: absolute;
+            inset: 3mm;
+            border: 0.4mm solid var(--c);
+            border-radius: 3mm;
+            pointer-events: none;
+        }
+
+        .card .brand {
+            position: absolute;
+            top: 4.6mm;
+            left: 5.5mm;
+            font-size: 5.5pt;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--c);
+            opacity: 0.7;
+        }
+
         .card .cat {
             position: absolute;
-            bottom: 3mm;
-            right: 4mm;
-            font-size: 6pt;
-            color: #aaa;
+            bottom: 4.6mm;
+            right: 5.5mm;
+            padding: 0.4mm 2mm;
+            border-radius: 2mm;
+            background: var(--tint);
+            color: var(--c);
+            font-size: 5.5pt;
+            font-weight: 600;
             text-transform: uppercase;
-            letter-spacing: 0.3px;
+            letter-spacing: 0.6px;
         }
 
         .card.link-card {
             gap: 5mm;
+            padding: 6mm 8mm;
             text-align: left;
         }
 
@@ -178,6 +213,10 @@
             font-size: 9pt;
             font-weight: 600;
             color: #555;
+        }
+
+        .card.rules-card {
+            padding: 6mm 7mm;
         }
 
         .rules-card .text {
@@ -298,7 +337,11 @@
                             const cat = document.createElement('span');
                             cat.className = 'cat';
                             cat.textContent = q.category || '';
-                            card.append(text, cat);
+                            const brand = document.createElement('span');
+                            brand.className = 'brand';
+                            brand.textContent = 'Cards';
+                            card.classList.add('question', 'cat-' + (q.category || 'none'));
+                            card.append(brand, text, cat);
                         } else {
                             card.classList.add('empty');
                         }
