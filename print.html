@@ -12,13 +12,12 @@
         rel="stylesheet">
     <style>
         /*
-         * A4 portrait = 210 x 297 mm. Landscape card = 99 x 57 mm.
-         * 2 columns x 5 rows = 198 x 285 mm, leaving a 6 mm margin on every side
-         * (most printers cannot print the outer 4-5 mm).
+         * A4 portrait = 210 x 297 mm. Card = 89 x 57 mm, the standard bridge playing card size, on its side.
+         * 2 columns x 5 rows = 178 x 285 mm, leaving 16 mm left/right and 6 mm top/bottom.
          * Neighbouring cards share a single line, so one cut separates them.
          */
         :root {
-            --card-w: 99mm;
+            --card-w: 89mm;
             --card-h: 57mm;
             --cols: 2;
             --rows: 5;
@@ -118,7 +117,7 @@
             position: relative;
             width: var(--card-w);
             height: var(--card-h);
-            padding: 11mm 9mm;
+            padding: 11mm 7mm;
             display: flex;
             align-items: center;
             justify-content: center;
