@@ -1,4 +1,4 @@
-# CARDS
+# OPENERS
 
 This repository contains the code for a card game with conversation starters. There is a JSON file with the questions and a web application to display them. The game can be played in 2 ways and that does not affect the web app. You can read the question on the card and answer it and the next player can choose to answer the same question or choose a new one. The game has only questions and no answers. 
 
@@ -6,7 +6,7 @@ The JSON supports selections of cards. So when you visit the web app you see a r
 
 The layout works on desktop and on mobile. On mobile, the app automatically attempts to enter landscape mode and hide browser chrome (fullscreen) when you start the game, to provide an immersive experience.
 
-The question is shown on a card and you can swipe left or right to go to the next question with a satisfying animation. The next card appears after a brief pause. There is a small cross in the top right corner to go back to the start screen. The card looks like a rectangular note card with rounded corners, using a bold, readable handwriting font designed for clear visibility even from a distance.
+The question is shown on a card and you can swipe left or right to go to the next question with a satisfying animation. The next card appears after a brief pause. There is a small cross in the top right corner to go back to the start screen. The card looks like a rectangular note card with rounded corners, using a bold, readable, friendly sans serif font (Nunito) designed for clear visibility even from a distance.
 
 This is quite a simple app so the technology to use is up to the AI. React might be overkill. Ease of use and maintainability are important. 
 

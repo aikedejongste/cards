@@ -17,8 +17,12 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+button {
+    font-family: inherit;
+}
+
 body {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Nunito', sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
     height: 100vh;
@@ -286,7 +290,7 @@ body {
 }
 
 #question-text {
-    font-family: 'Kalam', cursive;
+    font-family: 'Nunito', sans-serif;
     font-size: 2.8rem;
     font-weight: 700;
     line-height: 1.3;
