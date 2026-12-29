@@ -177,34 +177,40 @@
             letter-spacing: 0.6px;
         }
 
+        .card.title-card {
+            flex-direction: column;
+            gap: 3mm;
+            padding: 6mm 8mm;
+        }
+
         .title-card .title {
             font-weight: 700;
-            font-size: 42pt;
+            font-size: 38pt;
             line-height: 1.1;
             color: #222;
         }
 
-        .card.link-card {
-            gap: 6mm;
-            padding: 8mm;
+        .title-card .link {
+            display: flex;
+            align-items: center;
+            gap: 5mm;
             text-align: left;
         }
 
-        .link-card img {
-            width: 36mm;
-            height: 36mm;
+        .title-card img {
+            width: 23mm;
+            height: 23mm;
             flex-shrink: 0;
         }
 
-        .link-card .link-title {
-            font-family: 'Nunito', sans-serif;
+        .title-card .link-title {
             font-weight: 700;
-            font-size: 16pt;
+            font-size: 13pt;
             line-height: 1.2;
-            margin-bottom: 2mm;
+            margin-bottom: 1.5mm;
         }
 
-        .link-card .link-url {
+        .title-card .link-url {
             font-size: 11pt;
             font-weight: 600;
             color: #555;
@@ -237,8 +243,8 @@
 
         body.bw .title-card .title,
         body.bw .card .text,
-        body.bw .link-card .link-title,
-        body.bw .link-card .link-url {
+        body.bw .title-card .link-title,
+        body.bw .title-card .link-url {
             color: #000;
         }
 
@@ -320,7 +326,7 @@
 
             function render() {
                 const set = setEl.value;
-                const list = [{ title: true }, { link: true }, { rules: true }].concat(
+                const list = [{ title: true }, { rules: true }].concat(
                     set === 'all' ? questions : questions.filter(q => q.category === set));
                 countEl.textContent = `${list.length} cards · ${Math.ceil(list.length / PER_SHEET)} pages`;
 
@@ -336,13 +342,11 @@
                         card.className = 'card';
                         if (q && q.title) {
                             card.classList.add('title-card');
-                            card.innerHTML = '<p class="title">Openers</p>';
-                        } else if (q && q.link) {
-                            card.classList.add('link-card');
                             card.innerHTML =
-                                '<img src="qr.svg" alt="QR code to https://cards.aike.be">' +
-                                '<div><p class="link-title">Play the digital version</p>' +
-                                '<p class="link-url">cards.aike.be</p></div>';
+                                '<p class="title">Openers</p>' +
+                                '<div class="link"><img src="qr.svg" alt="QR code to https://cards.aike.be">' +
+                                '<div><p class="link-title">Play the<br>digital version</p>' +
+                                '<p class="link-url">cards.aike.be</p></div></div>';
                         } else if (q && q.rules) {
                             card.classList.add('rules-card');
                             card.innerHTML =
