@@ -12,15 +12,17 @@
         rel="stylesheet">
     <style>
         /*
-         * A4 = 210 x 297 mm. Business card = 85 x 55 mm.
-         * 2 columns x 5 rows = 170 x 275 mm, leaving 20 mm left/right and 11 mm top/bottom.
-         * Cards touch each other, so each straight cut separates two rows/columns.
+         * A4 = 210 x 297 mm. Upright card = 66 x 95 mm.
+         * 3 columns x 3 rows = 198 x 285 mm, leaving a 6 mm margin on every side
+         * (most printers cannot print the outer 4-5 mm).
+         * Neighbouring cards share a single line, so one cut separates them.
          */
         :root {
-            --card-w: 85mm;
-            --card-h: 55mm;
-            --cols: 2;
-            --rows: 5;
+            --card-w: 66mm;
+            --card-h: 95mm;
+            --cols: 3;
+            --rows: 3;
+            --cut: #999;
         }
 
         * {
@@ -109,33 +111,29 @@
             grid-template-columns: repeat(var(--cols), var(--card-w));
             grid-template-rows: repeat(var(--rows), var(--card-h));
             /* Cut lines: outer border + each card's right/bottom border */
-            outline: 0.2mm solid #bbb;
+            outline: 0.2mm solid var(--cut);
         }
 
         .card {
             position: relative;
             width: var(--card-w);
             height: var(--card-h);
-            padding: 6mm 7mm;
+            padding: 14mm 7mm;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            border-right: 0.2mm dashed #bbb;
-            border-bottom: 0.2mm dashed #bbb;
+            border-right: 0.2mm solid var(--cut);
+            border-bottom: 0.2mm solid var(--cut);
             overflow: hidden;
         }
 
-        .card:nth-child(2n) {
+        .card:nth-child(3n) {
             border-right: none;
         }
 
-        .card:nth-last-child(-n+2) {
+        .card:nth-last-child(-n+3) {
             border-bottom: none;
-        }
-
-        .card.empty {
-            border-color: transparent;
         }
 
         .card .text {
@@ -146,28 +144,30 @@
         }
 
         /* Category colours (kept inside the card, away from the cut lines) */
-        .card { --c: #1d1d1f; --tint: #f0f0f5; padding: 9mm 10mm; }
+        .card { --c: #1d1d1f; --tint: #f0f0f5; }
         .card.cat-starters { --c: #2e9e4f; --tint: #e6f5ea; }
         .card.cat-normal { --c: #007aff; --tint: #e5f1ff; }
         .card.cat-deep { --c: #5e5ce6; --tint: #ececfc; }
         .card.cat-personal { --c: #e08600; --tint: #fdf1de; }
         .card.cat-spicy { --c: #e0352b; --tint: #fde7e5; }
 
-        /* Inset rounded frame */
-        .card:not(.empty)::before {
+        /* Colour accent: a short bar, clear of the cut lines */
+        .card.question::before {
             content: '';
             position: absolute;
-            inset: 3mm;
-            border: 0.4mm solid var(--c);
-            border-radius: 3mm;
-            pointer-events: none;
+            top: 6mm;
+            left: 6mm;
+            right: 6mm;
+            height: 1.2mm;
+            border-radius: 0.6mm;
+            background: var(--c);
         }
 
         .card .brand {
             position: absolute;
-            top: 4.6mm;
-            left: 5.5mm;
-            font-size: 5.5pt;
+            top: 8.5mm;
+            left: 6mm;
+            font-size: 6.5pt;
             font-weight: 600;
             letter-spacing: 1.2px;
             text-transform: uppercase;
@@ -177,46 +177,45 @@
 
         .card .cat {
             position: absolute;
-            bottom: 4.6mm;
-            right: 5.5mm;
+            bottom: 6mm;
+            right: 6mm;
             padding: 0.4mm 2mm;
             border-radius: 2mm;
             background: var(--tint);
             color: var(--c);
-            font-size: 5.5pt;
+            font-size: 6.5pt;
             font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 0.6px;
         }
 
         .card.link-card {
-            gap: 5mm;
-            padding: 6mm 8mm;
-            text-align: left;
+            flex-direction: column;
+            gap: 6mm;
         }
 
         .link-card img {
-            width: 32mm;
-            height: 32mm;
+            width: 40mm;
+            height: 40mm;
             flex-shrink: 0;
         }
 
         .link-card .link-title {
             font-family: 'Kalam', cursive;
             font-weight: 700;
-            font-size: 13pt;
+            font-size: 16pt;
             line-height: 1.2;
             margin-bottom: 2mm;
         }
 
         .link-card .link-url {
-            font-size: 9pt;
+            font-size: 11pt;
             font-weight: 600;
             color: #555;
         }
 
         .card.rules-card {
-            padding: 6mm 7mm;
+            padding: 6mm;
         }
 
         .rules-card .text {
@@ -232,6 +231,30 @@
 
         body.hide-cat .card .cat {
             display: none;
+        }
+
+        /* Black & white: pure black on white, no greys or tints */
+        body.bw {
+            --cut: #000;
+        }
+
+        body.bw .card {
+            --c: #000;
+            --tint: #fff;
+        }
+
+        body.bw .card .text,
+        body.bw .link-card .link-title,
+        body.bw .link-card .link-url {
+            color: #000;
+        }
+
+        body.bw .card .brand {
+            opacity: 1;
+        }
+
+        body.bw .card .cat {
+            border: 0.2mm solid #000;
         }
 
         @media print {
@@ -264,6 +287,7 @@
             </select>
         </label>
         <label><input type="checkbox" id="show-cat" checked> Show category</label>
+        <label><input type="checkbox" id="bw"> Black &amp; white</label>
         <button id="print-btn">Print</button>
         <span class="note" id="count"></span>
         <span class="note">Print on A4 at 100% scale (no "fit to page"), margins none.</span>
@@ -272,13 +296,14 @@
 
     <script>
         (async () => {
-            const PER_SHEET = 10;
-            const MAX_FONT_PT = 16;
+            const PER_SHEET = 9;
+            const MAX_FONT_PT = 20;
             const MIN_FONT_PT = 7;
 
             const sheetsEl = document.getElementById('sheets');
             const setEl = document.getElementById('set');
             const showCatEl = document.getElementById('show-cat');
+            const bwEl = document.getElementById('bw');
             const countEl = document.getElementById('count');
 
             let questions = [];
@@ -357,10 +382,12 @@
             function fitText() {
                 document.querySelectorAll('.card .text').forEach(el => {
                     const card = el.parentElement;
+                    const cs = getComputedStyle(card);
+                    const maxHeight = card.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
                     let size = MAX_FONT_PT;
                     el.style.fontSize = size + 'pt';
                     while (size > MIN_FONT_PT &&
-                        (card.scrollHeight > card.clientHeight || card.scrollWidth > card.clientWidth)) {
+                        (el.offsetHeight > maxHeight || card.scrollWidth > card.clientWidth)) {
                         size -= 0.5;
                         el.style.fontSize = size + 'pt';
                     }
@@ -371,9 +398,13 @@
             showCatEl.addEventListener('change', () => {
                 document.body.classList.toggle('hide-cat', !showCatEl.checked);
             });
+            bwEl.addEventListener('change', () => {
+                document.body.classList.toggle('bw', bwEl.checked);
+            });
             document.getElementById('print-btn').addEventListener('click', () => window.print());
 
-            await document.fonts.ready;
+            // Load the card font first, so the text is measured with the right font
+            await Promise.all(['400', '700'].map(w => document.fonts.load(w + ' 16pt Kalam').catch(() => {})));
             render();
         })();
     </script>
