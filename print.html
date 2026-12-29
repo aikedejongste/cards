@@ -151,21 +151,9 @@
         .card.cat-personal { --c: #e08600; --tint: #fdf1de; }
         .card.cat-spicy { --c: #e0352b; --tint: #fde7e5; }
 
-        /* Colour accent: a short bar, clear of the cut lines */
-        .card.question::before {
-            content: '';
-            position: absolute;
-            top: 5.5mm;
-            left: 8mm;
-            right: 8mm;
-            height: 1.2mm;
-            border-radius: 0.6mm;
-            background: var(--c);
-        }
-
         .card .brand {
             position: absolute;
-            top: 7.3mm;
+            top: 5.5mm;
             left: 8mm;
             font-size: 6.5pt;
             font-weight: 600;
@@ -189,41 +177,11 @@
             letter-spacing: 0.6px;
         }
 
-        .card.title-card {
-            flex-direction: column;
-        }
-
         .title-card .title {
             font-weight: 700;
             font-size: 42pt;
             line-height: 1.1;
             color: #222;
-        }
-
-        /* One bar per category */
-        .title-card .bars {
-            display: flex;
-            gap: 1.5mm;
-            margin: 3mm 0 4mm;
-        }
-
-        .title-card .bars span {
-            width: 9mm;
-            height: 1.2mm;
-            border-radius: 0.6mm;
-            background: var(--c);
-        }
-
-        .title-card .bars .cat-starters { --c: #2e9e4f; }
-        .title-card .bars .cat-normal { --c: #007aff; }
-        .title-card .bars .cat-deep { --c: #5e5ce6; }
-        .title-card .bars .cat-personal { --c: #e08600; }
-        .title-card .bars .cat-spicy { --c: #e0352b; }
-
-        .title-card .tagline {
-            font-size: 12pt;
-            font-weight: 600;
-            color: #555;
         }
 
         .card.link-card {
@@ -281,12 +239,7 @@
             --tint: #fff;
         }
 
-        body.bw .title-card .bars span {
-            --c: #000;
-        }
-
         body.bw .title-card .title,
-        body.bw .title-card .tagline,
         body.bw .card .text,
         body.bw .link-card .link-title,
         body.bw .link-card .link-url {
@@ -387,12 +340,7 @@
                         card.className = 'card';
                         if (q && q.title) {
                             card.classList.add('title-card');
-                            card.innerHTML =
-                                '<p class="title">Openers</p>' +
-                                '<div class="bars">' +
-                                ['starters', 'normal', 'deep', 'personal', 'spicy']
-                                    .map(c => `<span class="cat-${c}"></span>`).join('') +
-                                '</div><p class="tagline">Deep conversations, started simply.</p>';
+                            card.innerHTML = '<p class="title">Openers</p>';
                         } else if (q && q.link) {
                             card.classList.add('link-card');
                             card.innerHTML =
