@@ -10,6 +10,6 @@ The question is shown on a card and you can swipe left or right to go to the nex
 
 This is quite a simple app so the technology to use is up to the AI. React might be overkill. Ease of use and maintainability are important. 
 
-Deployment is done by deploying the app to GitHub Pages. There is also a Dockerfile but no pipeline to build the container image. There is a GitHub action to deploy the app to GitHub Pages. The hostname is cards.aike.be. Dependabot is enabled. There should be a robots.txt file to prevent search engines from indexing the app. 
+Deployment is done by deploying the app to GitHub Pages. There is also a Dockerfile but no pipeline to build the container image. There is a GitHub action to deploy the app to GitHub Pages. The hostname is openers.aike.be. Dependabot is enabled. There should be a robots.txt file to prevent search engines from indexing the app. 
 
 In the future there might be the need to pull questions from a public Google Sheet when the game loads but this should not be implemented yet.

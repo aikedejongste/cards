@@ -185,7 +185,7 @@
 
         .title-card .title {
             font-weight: 700;
-            font-size: 38pt;
+            font-size: 50pt;
             line-height: 1.1;
             color: #222;
         }
@@ -193,21 +193,13 @@
         .title-card .link {
             display: flex;
             align-items: center;
-            gap: 5mm;
-            text-align: left;
+            gap: 4mm;
         }
 
         .title-card img {
-            width: 23mm;
-            height: 23mm;
+            width: 16mm;
+            height: 16mm;
             flex-shrink: 0;
-        }
-
-        .title-card .link-title {
-            font-weight: 700;
-            font-size: 13pt;
-            line-height: 1.2;
-            margin-bottom: 1.5mm;
         }
 
         .title-card .link-url {
@@ -243,7 +235,6 @@
 
         body.bw .title-card .title,
         body.bw .card .text,
-        body.bw .title-card .link-title,
         body.bw .title-card .link-url {
             color: #000;
         }
@@ -344,9 +335,8 @@
                             card.classList.add('title-card');
                             card.innerHTML =
                                 '<p class="title">Openers</p>' +
-                                '<div class="link"><img src="qr.svg" alt="QR code to https://cards.aike.be">' +
-                                '<div><p class="link-title">Play the<br>digital version</p>' +
-                                '<p class="link-url">cards.aike.be</p></div></div>';
+                                '<div class="link"><img src="qr.svg" alt="QR code to https://openers.aike.be">' +
+                                '<p class="link-url">openers.aike.be</p></div>';
                         } else if (q && q.rules) {
                             card.classList.add('rules-card');
                             card.innerHTML =
