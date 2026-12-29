@@ -111,7 +111,7 @@
             grid-template-columns: repeat(var(--cols), var(--card-w));
             grid-template-rows: repeat(var(--rows), var(--card-h));
             /* Cut lines: outer border + each card's right/bottom border */
-            outline: 0.2mm solid var(--cut);
+            outline: 0.3mm dotted var(--cut);
         }
 
         .card {
@@ -123,8 +123,8 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            border-right: 0.2mm solid var(--cut);
-            border-bottom: 0.2mm solid var(--cut);
+            border-right: 0.3mm dotted var(--cut);
+            border-bottom: 0.3mm dotted var(--cut);
             overflow: hidden;
         }
 
@@ -229,11 +229,7 @@
             display: none;
         }
 
-        /* Black & white: pure black on white, no greys or tints */
-        body.bw {
-            --cut: #000;
-        }
-
+        /* Black & white: pure black on white, no tints (only the cut lines stay grey) */
         body.bw .card {
             --c: #000;
             --tint: #fff;
