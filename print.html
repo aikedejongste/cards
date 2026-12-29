@@ -15,6 +15,7 @@
          * A4 portrait = 210 x 297 mm. Card = 89 x 57 mm, the standard bridge playing card size, on its side.
          * 2 columns x 5 rows = 178 x 285 mm, leaving 16 mm left/right and 6 mm top/bottom.
          * Neighbouring cards share a single line, so one cut separates them.
+         * Everything printed stays clear of the corners, so they can be rounded (up to a 10 mm radius).
          */
         :root {
             --card-w: 89mm;
@@ -117,7 +118,7 @@
             position: relative;
             width: var(--card-w);
             height: var(--card-h);
-            padding: 11mm 7mm;
+            padding: 11.5mm 8mm;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -154,9 +155,9 @@
         .card.question::before {
             content: '';
             position: absolute;
-            top: 4mm;
-            left: 5mm;
-            right: 5mm;
+            top: 5.5mm;
+            left: 8mm;
+            right: 8mm;
             height: 1.2mm;
             border-radius: 0.6mm;
             background: var(--c);
@@ -164,8 +165,8 @@
 
         .card .brand {
             position: absolute;
-            top: 6mm;
-            left: 5mm;
+            top: 7.3mm;
+            left: 8mm;
             font-size: 6.5pt;
             font-weight: 600;
             letter-spacing: 1.2px;
@@ -176,8 +177,8 @@
 
         .card .cat {
             position: absolute;
-            bottom: 4mm;
-            right: 5mm;
+            bottom: 5.5mm;
+            right: 8mm;
             padding: 0.4mm 2mm;
             border-radius: 2mm;
             background: var(--tint);
@@ -188,9 +189,46 @@
             letter-spacing: 0.6px;
         }
 
+        .card.title-card {
+            flex-direction: column;
+        }
+
+        .title-card .title {
+            font-weight: 700;
+            font-size: 42pt;
+            line-height: 1.1;
+            color: #222;
+        }
+
+        /* One bar per category */
+        .title-card .bars {
+            display: flex;
+            gap: 1.5mm;
+            margin: 3mm 0 4mm;
+        }
+
+        .title-card .bars span {
+            width: 9mm;
+            height: 1.2mm;
+            border-radius: 0.6mm;
+            background: var(--c);
+        }
+
+        .title-card .bars .cat-starters { --c: #2e9e4f; }
+        .title-card .bars .cat-normal { --c: #007aff; }
+        .title-card .bars .cat-deep { --c: #5e5ce6; }
+        .title-card .bars .cat-personal { --c: #e08600; }
+        .title-card .bars .cat-spicy { --c: #e0352b; }
+
+        .title-card .tagline {
+            font-size: 12pt;
+            font-weight: 600;
+            color: #555;
+        }
+
         .card.link-card {
             gap: 6mm;
-            padding: 6mm;
+            padding: 8mm;
             text-align: left;
         }
 
@@ -215,7 +253,7 @@
         }
 
         .card.rules-card {
-            padding: 5mm 7mm;
+            padding: 6mm 8mm;
         }
 
         .rules-card .text {
@@ -243,6 +281,12 @@
             --tint: #fff;
         }
 
+        body.bw .title-card .bars span {
+            --c: #000;
+        }
+
+        body.bw .title-card .title,
+        body.bw .title-card .tagline,
         body.bw .card .text,
         body.bw .link-card .link-title,
         body.bw .link-card .link-url {
@@ -327,7 +371,7 @@
 
             function render() {
                 const set = setEl.value;
-                const list = [{ link: true }, { rules: true }].concat(
+                const list = [{ title: true }, { link: true }, { rules: true }].concat(
                     set === 'all' ? questions : questions.filter(q => q.category === set));
                 countEl.textContent = `${list.length} cards · ${Math.ceil(list.length / PER_SHEET)} pages`;
 
@@ -341,7 +385,15 @@
                         const q = list[i + j];
                         const card = document.createElement('div');
                         card.className = 'card';
-                        if (q && q.link) {
+                        if (q && q.title) {
+                            card.classList.add('title-card');
+                            card.innerHTML =
+                                '<p class="title">Openers</p>' +
+                                '<div class="bars">' +
+                                ['starters', 'normal', 'deep', 'personal', 'spicy']
+                                    .map(c => `<span class="cat-${c}"></span>`).join('') +
+                                '</div><p class="tagline">Deep conversations, started simply.</p>';
+                        } else if (q && q.link) {
                             card.classList.add('link-card');
                             card.innerHTML =
                                 '<img src="qr.svg" alt="QR code to https://cards.aike.be">' +
