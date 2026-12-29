@@ -12,16 +12,16 @@
         rel="stylesheet">
     <style>
         /*
-         * A4 landscape = 297 x 210 mm. Landscape card = 71.25 x 49.5 mm.
-         * 4 columns x 4 rows = 285 x 198 mm, leaving a 6 mm margin on every side
+         * A4 portrait = 210 x 297 mm. Landscape card = 99 x 57 mm.
+         * 2 columns x 5 rows = 198 x 285 mm, leaving a 6 mm margin on every side
          * (most printers cannot print the outer 4-5 mm).
          * Neighbouring cards share a single line, so one cut separates them.
          */
         :root {
-            --card-w: 71.25mm;
-            --card-h: 49.5mm;
-            --cols: 4;
-            --rows: 4;
+            --card-w: 99mm;
+            --card-h: 57mm;
+            --cols: 2;
+            --rows: 5;
             --cut: #999;
         }
 
@@ -32,7 +32,7 @@
         }
 
         @page {
-            size: A4 landscape;
+            size: A4 portrait;
             margin: 0;
         }
 
@@ -88,8 +88,8 @@
         }
 
         .sheet {
-            width: 297mm;
-            height: 210mm;
+            width: 210mm;
+            height: 297mm;
             margin: 10mm auto;
             background: #fff;
             display: flex;
@@ -118,7 +118,7 @@
             position: relative;
             width: var(--card-w);
             height: var(--card-h);
-            padding: 10mm 6mm;
+            padding: 11mm 9mm;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -128,11 +128,11 @@
             overflow: hidden;
         }
 
-        .card:nth-child(4n) {
+        .card:nth-child(2n) {
             border-right: none;
         }
 
-        .card:nth-last-child(-n+4) {
+        .card:nth-last-child(-n+2) {
             border-bottom: none;
         }
 
@@ -190,33 +190,33 @@
         }
 
         .card.link-card {
-            gap: 4mm;
-            padding: 5mm;
+            gap: 6mm;
+            padding: 6mm;
             text-align: left;
         }
 
         .link-card img {
-            width: 28mm;
-            height: 28mm;
+            width: 36mm;
+            height: 36mm;
             flex-shrink: 0;
         }
 
         .link-card .link-title {
             font-family: 'Nunito', sans-serif;
             font-weight: 700;
-            font-size: 13pt;
+            font-size: 16pt;
             line-height: 1.2;
             margin-bottom: 2mm;
         }
 
         .link-card .link-url {
-            font-size: 9pt;
+            font-size: 11pt;
             font-weight: 600;
             color: #555;
         }
 
         .card.rules-card {
-            padding: 4mm 5mm;
+            padding: 5mm 7mm;
         }
 
         .rules-card .text {
@@ -291,14 +291,14 @@
         <label><input type="checkbox" id="bw"> Black &amp; white</label>
         <button id="print-btn">Print</button>
         <span class="note" id="count"></span>
-        <span class="note">Print on A4 landscape at 100% scale (no "fit to page"), margins none.</span>
+        <span class="note">Print on A4 portrait at 100% scale (no "fit to page"), margins none.</span>
     </div>
     <div id="sheets"></div>
 
     <script>
         (async () => {
-            const PER_SHEET = 16;
-            const MAX_FONT_PT = 16;
+            const PER_SHEET = 10;
+            const MAX_FONT_PT = 20;
             const MIN_FONT_PT = 7;
 
             const sheetsEl = document.getElementById('sheets');
