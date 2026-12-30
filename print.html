@@ -190,15 +190,29 @@
             color: #222;
         }
 
+        .title-card .subtitle {
+            align-self: flex-start;
+            /* Same left edge as the title and the QR code */
+            margin: -2mm 0 1.5mm 2.6mm;
+            font-size: 12.6pt;
+            font-weight: 600;
+            line-height: 1.2;
+            color: #222;
+        }
+
         .title-card .link {
             display: flex;
             align-items: center;
-            gap: 4mm;
+            gap: 3mm;
+            align-self: flex-start;
+            /* Lines the QR code up with the left edge of the "O" in the title */
+            margin-left: 2.6mm;
+            text-align: left;
         }
 
         .title-card img {
-            width: 16mm;
-            height: 16mm;
+            width: 13mm;
+            height: 13mm;
             flex-shrink: 0;
         }
 
@@ -234,6 +248,7 @@
         }
 
         body.bw .title-card .title,
+        body.bw .title-card .subtitle,
         body.bw .card .text,
         body.bw .title-card .link-url {
             color: #000;
@@ -335,8 +350,9 @@
                             card.classList.add('title-card');
                             card.innerHTML =
                                 '<p class="title">Openers</p>' +
+                                '<p class="subtitle">Question game by Talya and Aike</p>' +
                                 '<div class="link"><img src="qr.svg" alt="QR code to https://openers.aike.be">' +
-                                '<p class="link-url">openers.aike.be</p></div>';
+                                '<p class="link-url">Also available digitally<br>openers.aike.be</p></div>';
                         } else if (q && q.rules) {
                             card.classList.add('rules-card');
                             card.innerHTML =
