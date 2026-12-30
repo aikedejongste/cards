@@ -194,7 +194,7 @@
             align-self: flex-start;
             /* Same left edge as the title and the QR code */
             margin: -2mm 0 1.5mm 2.6mm;
-            font-size: 12.6pt;
+            font-size: 13pt;
             font-weight: 600;
             line-height: 1.2;
             color: #222;
@@ -220,6 +220,16 @@
             font-size: 11pt;
             font-weight: 600;
             color: #555;
+        }
+
+        .title-card .globe {
+            width: 1em;
+            height: 1em;
+            margin-right: 1.2mm;
+            vertical-align: -0.12em;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
         }
 
         .card.rules-card {
@@ -350,9 +360,12 @@
                             card.classList.add('title-card');
                             card.innerHTML =
                                 '<p class="title">Openers</p>' +
-                                '<p class="subtitle">Question game by Talya and Aike</p>' +
+                                '<p class="subtitle">Questions game by Talya &amp; Aike</p>' +
                                 '<div class="link"><img src="qr.svg" alt="QR code to https://openers.aike.be">' +
-                                '<p class="link-url">Also available digitally<br>openers.aike.be</p></div>';
+                                '<p class="link-url">Also available digitally<br>' +
+                                '<svg class="globe" viewBox="0 0 24 24" aria-hidden="true">' +
+                                '<circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/>' +
+                                '<path d="M2 12h20"/></svg>openers.aike.be</p></div>';
                         } else if (q && q.rules) {
                             card.classList.add('rules-card');
                             card.innerHTML =
